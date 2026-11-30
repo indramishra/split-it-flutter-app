@@ -1989,7 +1989,7 @@ class SplitwiseProvider extends ChangeNotifier {
     }
   }
 
-  void createGroup({
+  Group createGroup({
     required String name,
     required String groupType,
     required List<String> memberIds,
@@ -2064,6 +2064,8 @@ class SplitwiseProvider extends ChangeNotifier {
     } catch (e) {
       debugPrint('Firestore createGroup exception: $e');
     }
+
+    return newGroup;
   }
 
   // EXIT GROUP / LEAVE GROUP (e.g. Added Unintentionally)

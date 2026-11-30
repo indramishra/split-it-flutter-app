@@ -171,10 +171,11 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
         controller: _tabController,
         children: [
           // Tab 1: Expenses List
-          _buildExpensesTab(provider, expenses, totalSpent, currency),
+          _buildExpensesTab(provider, group, expenses, totalSpent, currency),
 
           // Tab 2: Balances & Debts with Simplification Toggle
-          _buildDebtsTab(provider, group, debts, currency),
+          _buildDebtsTab(provider, group, debts, currency,
+              hasExpenses: expenses.isNotEmpty),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -193,25 +194,53 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
     );
   }
 
-  Widget _buildExpensesTab(SplitwiseProvider provider, List expenses,
-      double totalSpent, String currency) {
+  Widget _buildAddMembersButton(Group group) {
+    return ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppTheme.teal,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      icon: const Icon(Icons.person_add_alt_1, size: 18),
+      label: const Text(
+        'Add Members',
+        style: TextStyle(fontWeight: FontWeight.w600),
+      ),
+      onPressed: () => _showAddMemberToGroupDialog(context, group),
+    );
+  }
+
+  Widget _buildExpensesTab(SplitwiseProvider provider, Group group,
+      List expenses, double totalSpent, String currency) {
     if (expenses.isEmpty) {
+      final memberCount = group.memberIds.length;
+      final subtitle = memberCount <= 1
+          ? 'Only you are in this group so far. Add members to start splitting!'
+          : '$memberCount members in this group. Tap "+ Add Expense" to split your first bill.';
+
       return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey.shade400),
-            const SizedBox(height: 16),
-            const Text(
-              'No expenses yet in this group',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppTheme.textMuted),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Tap "+ Add Expense" to split your first bill.',
-              style: TextStyle(fontSize: 13, color: Colors.grey),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.receipt_long_outlined, size: 64, color: Colors.grey.shade400),
+              const SizedBox(height: 16),
+              const Text(
+                'No expenses yet in this group',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppTheme.textMuted),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13, color: Colors.grey),
+              ),
+              const SizedBox(height: 20),
+              _buildAddMembersButton(group),
+            ],
+          ),
         ),
       );
     }
@@ -325,7 +354,8 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
   }
 
   Widget _buildDebtsTab(
-      SplitwiseProvider provider, Group group, List debts, String currency) {
+      SplitwiseProvider provider, Group group, List debts, String currency,
+      {required bool hasExpenses}) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -391,6 +421,10 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                     'All settled up in this group!',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
+                  if (!hasExpenses) ...[
+                    const SizedBox(height: 16),
+                    _buildAddMembersButton(group),
+                  ],
                 ],
               ),
             ),

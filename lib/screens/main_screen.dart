@@ -840,12 +840,18 @@ class _MainScreenState extends State<MainScreen> {
               onPressed: () {
                 final name = nameCtrl.text.trim();
                 if (name.isEmpty) return;
-                provider.createGroup(
+                final newGroup = provider.createGroup(
                   name: name,
                   groupType: groupType,
                   memberIds: selectedFriendIds.toList(),
                 );
                 Navigator.pop(ctx);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => GroupDetailScreen(groupId: newGroup.id),
+                  ),
+                );
               },
               child: const Text('Create'),
             ),
