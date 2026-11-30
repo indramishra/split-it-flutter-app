@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -136,24 +137,26 @@ class _SearchScreenState extends State<SearchScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
           ),
-          const SizedBox(height: 18),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.tealDark,
-              side: const BorderSide(color: AppTheme.teal),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+          if (!kIsWeb) ...[
+            const SizedBox(height: 18),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppTheme.tealDark,
+                side: const BorderSide(color: AppTheme.teal),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
+              icon: const Icon(Icons.contacts, size: 16),
+              label: const Text('Find Friends from Contacts'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
+                );
+              },
             ),
-            icon: const Icon(Icons.contacts, size: 16),
-            label: const Text('Find Friends from Contacts'),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
-              );
-            },
-          ),
+          ],
         ],
       ),
     );

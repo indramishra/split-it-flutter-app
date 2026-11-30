@@ -1184,6 +1184,15 @@ class SplitwiseProvider extends ChangeNotifier {
   /// Requests contact permission and returns a list of [User]s from Firestore
   /// whose phone or email matches any contact on the device.
   Future<ContactFriendResult> searchContactFriends() async {
+    if (kIsWeb) {
+      return ContactFriendResult(
+        permissionDenied: false,
+        friends: [],
+        contactsCount: 0,
+        error: 'Contacts are only available on mobile devices.',
+      );
+    }
+
     // Request contacts permission
     final status = await Permission.contacts.request();
     if (status.isDenied || status.isPermanentlyDenied) {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -269,52 +270,53 @@ class _MainScreenState extends State<MainScreen> {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
-              );
-            },
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppTheme.tealLight,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppTheme.teal.withValues(alpha: 0.2)),
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.contacts, color: AppTheme.tealDark, size: 20),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Find Friends from Contacts',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppTheme.tealDark,
+        if (!kIsWeb)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
+                );
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: AppTheme.tealLight,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.teal.withValues(alpha: 0.2)),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.contacts, color: AppTheme.tealDark, size: 20),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Find Friends from Contacts',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.tealDark,
+                            ),
                           ),
-                        ),
-                        Text(
-                          'See who in your phone contacts has a SplitIt account',
-                          style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
-                        ),
-                      ],
+                          Text(
+                            'See who in your phone contacts has a SplitIt account',
+                            style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(Icons.chevron_right, color: AppTheme.tealDark, size: 18),
-                ],
+                    Icon(Icons.chevron_right, color: AppTheme.tealDark, size: 18),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         if (provider.friends.isEmpty)
           const Padding(
             padding: EdgeInsets.all(32),
@@ -893,26 +895,28 @@ class _MainScreenState extends State<MainScreen> {
                   hintText: 'user@example.com or phone',
                 ),
               ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppTheme.tealDark,
-                    side: const BorderSide(color: AppTheme.teal),
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+              if (!kIsWeb) ...[
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.tealDark,
+                      side: const BorderSide(color: AppTheme.teal),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                    icon: const Icon(Icons.contacts_outlined, size: 16),
+                    label: const Text('Find from Device Contacts', style: TextStyle(fontSize: 12)),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
+                      );
+                    },
                   ),
-                  icon: const Icon(Icons.contacts_outlined, size: 16),
-                  label: const Text('Find from Device Contacts', style: TextStyle(fontSize: 12)),
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const ContactFriendsScreen()),
-                    );
-                  },
                 ),
-              ),
+              ],
               if (errorMsg != null) ...[
                 const SizedBox(height: 8),
                 Text(

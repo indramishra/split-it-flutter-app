@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -638,7 +639,9 @@ class _GroupDetailScreenState extends State<GroupDetailScreen>
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       provider.friends.isEmpty
-                          ? 'No friends available to add.\nAdd friends first from the Friends tab or Contacts!'
+                          ? (kIsWeb
+                              ? 'No friends available to add.\nAdd friends first from the Friends tab!'
+                              : 'No friends available to add.\nAdd friends first from the Friends tab or Contacts!')
                           : 'No matching friends. All your friends may already be in this group.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
